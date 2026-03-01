@@ -31,28 +31,30 @@ export default function ColisIndex({ batches, colis, selectedBatch, filters }) {
             </div>
 
             {/* Lot selector */}
-            <div className="flex flex-wrap items-center gap-4 mb-6 p-4 bg-white rounded-xl border border-slate-200">
-                <div className="flex items-center gap-3">
+            <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-6 p-4 bg-white rounded-xl border border-slate-200">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 min-w-0">
                     <span className="text-slate-600 font-medium">Lot :</span>
                     <select
                         value={selectedBatch?.id || ''}
                         onChange={e => router.get(route('colis.index'), { batch_id: e.target.value || undefined })}
-                        className="border border-slate-200 rounded-lg px-4 py-2.5 text-lg font-medium min-w-[200px]"
+                        className="border border-slate-200 rounded-lg px-4 py-2.5 text-base sm:text-lg font-medium w-full sm:min-w-[200px]"
                     >
                         <option value="">-- Sélectionner un lot --</option>
                         {(batches?.data || []).map(b => (
                             <option key={b.id} value={b.id}>📅 {fmt(b.batch_date)} ({b.colis_count || 0} colis)</option>
                         ))}
                     </select>
-                    <button onClick={() => setShowBatch(true)} className="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-medium">
-                        + Créer un nouveau lot
+                    <button onClick={() => setShowBatch(true)} className="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg font-medium whitespace-nowrap">
+                        + Créer lot
                     </button>
                 </div>
-                <div className="flex-1" />
-                <a href={route('colis.export', { batch_id: selectedBatch?.id })} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium">📥 Export Excel</a>
-                <button onClick={() => setShowAdd(true)} disabled={!selectedBatch} className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed">
-                    ➕ Ajouter colis
-                </button>
+                <div className="flex-1 hidden sm:block" />
+                <div className="flex flex-wrap gap-2 sm:gap-3">
+                    <a href={route('colis.export', { batch_id: selectedBatch?.id })} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50 font-medium text-sm sm:text-base">📥 Export Excel</a>
+                    <button onClick={() => setShowAdd(true)} disabled={!selectedBatch} className="px-4 py-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg font-medium disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base">
+                        ➕ Ajouter colis
+                    </button>
+                </div>
             </div>
 
             {/* Add colis form - sticky on desktop */}
@@ -75,29 +77,29 @@ export default function ColisIndex({ batches, colis, selectedBatch, filters }) {
                         </div>
                     </div>
                     <div className="flex-1 min-w-0">
-                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                            <table className="w-full">
+                        <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden overflow-x-auto">
+                            <table className="w-full min-w-[640px]">
                                 <thead className="bg-slate-50">
                                     <tr>
-                                        <th className="text-left p-4 font-semibold text-slate-600">Tracking</th>
-                                        <th className="text-left p-4 font-semibold text-slate-600">Client</th>
-                                        <th className="text-left p-4 font-semibold text-slate-600">Poids</th>
-                                        <th className="text-left p-4 font-semibold text-slate-600">Prix</th>
-                                        <th className="text-left p-4 font-semibold text-slate-600">Statut</th>
-                                        <th className="text-left p-4 font-semibold text-slate-600">Date</th>
-                                        <th className="p-4 font-semibold text-slate-600">Actions</th>
+                                        <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Tracking</th>
+                                        <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Client</th>
+                                        <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Poids</th>
+                                        <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Prix</th>
+                                        <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Statut</th>
+                                        <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Date</th>
+                                        <th className="p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {(colis || []).map(c => (
                                         <tr key={c.id} className="border-t border-slate-100 hover:bg-slate-50 transition">
-                                            <td className="p-4 font-mono text-sm">{c.tracking}</td>
-                                            <td className="p-4 font-medium">{c.client_name}</td>
-                                            <td className="p-4">{c.poids} lb</td>
-                                            <td className="p-4 font-semibold text-cyan-600">{c.prix} $</td>
-                                            <td className="p-4"><span className={`px-2 py-0.5 rounded text-xs ${c.statut === 'livre' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}`}>{c.statut}</span></td>
-                                            <td className="p-4 text-slate-500">{c.created_at ? fmt(c.created_at) : '-'}</td>
-                                            <td className="p-4">
+                                            <td className="p-3 sm:p-4 font-mono text-sm">{c.tracking}</td>
+                                            <td className="p-3 sm:p-4 font-medium text-sm">{c.client_name}</td>
+                                            <td className="p-3 sm:p-4 text-sm">{c.poids} lb</td>
+                                            <td className="p-3 sm:p-4 font-semibold text-cyan-600 text-sm">{c.prix} $</td>
+                                            <td className="p-3 sm:p-4"><span className={`px-2 py-0.5 rounded text-xs ${c.statut === 'livre' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-700'}`}>{c.statut}</span></td>
+                                            <td className="p-3 sm:p-4 text-slate-500 text-sm">{c.created_at ? fmt(c.created_at) : '-'}</td>
+                                            <td className="p-3 sm:p-4 text-sm">
                                                 <button onClick={() => { editForm.setData({ ...c, prix: c.prix }); setEditing(c); }} className="text-blue-600 hover:underline mr-2">Modifier</button>
                                                 <Link href={route('colis.destroy', c.id)} method="delete" as="button" className="text-red-600 hover:underline" confirm="Supprimer ?">Supprimer</Link>
                                             </td>

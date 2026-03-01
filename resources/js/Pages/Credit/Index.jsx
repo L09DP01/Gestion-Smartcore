@@ -36,17 +36,17 @@ export default function CreditIndex({ credits, debts, filters }) {
                 onReset={() => router.get(route('credits.index'))}
             />
 
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <table className="w-full">
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden overflow-x-auto">
+                <table className="w-full min-w-[640px]">
                     <thead className="bg-slate-50">
                         <tr>
-                            <th className="text-left p-4 font-semibold text-slate-600">Date</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Client</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Total</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Payé</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Reste</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Type</th>
-                            <th className="p-4 font-semibold text-slate-600">Actions</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Date</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Client</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Total</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Payé</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Reste</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Type</th>
+                            <th className="p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -54,13 +54,13 @@ export default function CreditIndex({ credits, debts, filters }) {
                             const reste = (parseFloat(c.amount_total) - parseFloat(c.amount_paid || 0)).toFixed(2);
                             return (
                                 <tr key={c.id} className="border-t border-slate-100 hover:bg-slate-50 transition">
-                                    <td className="p-4">{fmt(c.date)}</td>
-                                    <td className="p-4 font-medium">{c.client_name}</td>
-                                    <td className="p-4">{c.amount_total} $</td>
-                                    <td className="p-4 text-emerald-600">{c.amount_paid || 0} $</td>
-                                    <td className="p-4 font-semibold text-cyan-600">{reste} $</td>
-                                    <td className="p-4 text-slate-500">{c.type}</td>
-                                    <td className="p-4">
+                                    <td className="p-3 sm:p-4 text-sm">{fmt(c.date)}</td>
+                                    <td className="p-3 sm:p-4 font-medium text-sm">{c.client_name}</td>
+                                    <td className="p-3 sm:p-4 text-sm">{c.amount_total} $</td>
+                                    <td className="p-3 sm:p-4 text-emerald-600 text-sm">{c.amount_paid || 0} $</td>
+                                    <td className="p-3 sm:p-4 font-semibold text-cyan-600 text-sm">{reste} $</td>
+                                    <td className="p-3 sm:p-4 text-slate-500 text-sm">{c.type}</td>
+                                    <td className="p-3 sm:p-4 text-sm">
                                         {c.status !== 'paye' && (
                                             <>
                                                 <button onClick={() => setPaying(c)} className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-medium mr-2">Rembourser</button>
@@ -77,7 +77,7 @@ export default function CreditIndex({ credits, debts, filters }) {
                 {(credits?.data || []).length === 0 && <p className="p-12 text-center text-slate-500">Aucun crédit</p>}
             </div>
             {(credits?.prev_page_url || credits?.next_page_url) && (
-                <div className="mt-4 flex gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                     {credits?.prev_page_url && <Link href={credits.prev_page_url} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">← Précédent</Link>}
                     {credits?.next_page_url && <Link href={credits.next_page_url} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Suivant →</Link>}
                 </div>

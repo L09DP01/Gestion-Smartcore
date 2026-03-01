@@ -53,22 +53,23 @@ export default function ZelleIndex({ transfers, filters }) {
                 onAdd={() => setShowAdd(true)}
                 onReset={() => router.get(route('zelle.index'))}
             >
-                <form onSubmit={e => { e.preventDefault(); router.get(route('zelle.index'), { search: e.target.search?.value, month: e.target.month?.value }); }} className="flex gap-2">
-                    <input name="search" placeholder="Recherche client, montant..." defaultValue={filters?.search} className="border border-slate-200 rounded-lg px-3 py-2 text-sm w-64" />
-                    <button type="submit" className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium">Rechercher</button>
+                <form onSubmit={e => { e.preventDefault(); router.get(route('zelle.index'), { search: e.target.search?.value, month: e.target.month?.value }); }} className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                    <input name="search" placeholder="Recherche..." defaultValue={filters?.search} className="border border-slate-200 rounded-lg px-3 py-2 text-sm flex-1 min-w-0" />
+                    <button type="submit" className="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium whitespace-nowrap">Rechercher</button>
                 </form>
             </FilterBar>
 
             <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <table className="w-full">
+                <div className="overflow-x-auto">
+                <table className="w-full min-w-[640px]">
                     <thead className="bg-slate-50">
                         <tr>
-                            <th className="text-left p-4 font-semibold text-slate-600">Date</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Expéditeur</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Destinataire</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Montant</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Note</th>
-                            <th className="p-4 font-semibold text-slate-600 w-24">Actions</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm">Date</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm">Expéditeur</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm">Destinataire</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm">Montant</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm">Note</th>
+                            <th className="p-3 sm:p-4 font-semibold text-slate-600 w-24 text-sm">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -78,12 +79,12 @@ export default function ZelleIndex({ transfers, filters }) {
                                 onClick={() => setSelected(t)}
                                 className="border-t border-slate-100 hover:bg-blue-50 cursor-pointer transition"
                             >
-                                <td className="p-4">{fmt(t.date)}</td>
-                                <td className="p-4 font-medium">{t.sender_name}</td>
-                                <td className="p-4">{t.receiver_name}</td>
-                                <td className="p-4 font-semibold text-blue-600">{t.montant} $</td>
-                                <td className="p-4 text-slate-500">{t.note || '-'}</td>
-                                <td className="p-4" onClick={e => e.stopPropagation()}>
+                                <td className="p-3 sm:p-4 text-sm">{fmt(t.date)}</td>
+                                <td className="p-3 sm:p-4 font-medium text-sm">{t.sender_name}</td>
+                                <td className="p-3 sm:p-4 text-sm">{t.receiver_name}</td>
+                                <td className="p-3 sm:p-4 font-semibold text-blue-600 text-sm">{t.montant} $</td>
+                                <td className="p-3 sm:p-4 text-slate-500 text-sm">{t.note || '-'}</td>
+                                <td className="p-3 sm:p-4 text-sm" onClick={e => e.stopPropagation()}>
                                     <button onClick={() => openEdit(t)} className="text-blue-600 hover:underline mr-2">Modifier</button>
                                     <Link href={route('zelle.destroy', t.id)} method="delete" as="button" className="text-red-600 hover:underline" confirm="Supprimer ?">Supprimer</Link>
                                 </td>
@@ -91,10 +92,11 @@ export default function ZelleIndex({ transfers, filters }) {
                         ))}
                     </tbody>
                 </table>
+                </div>
                 {(transfers?.data || []).length === 0 && <p className="p-12 text-center text-slate-500">Aucun transfert</p>}
             </div>
             {(transfers?.prev_page_url || transfers?.next_page_url) && (
-                <div className="mt-4 flex gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                     {transfers?.prev_page_url && <Link href={transfers.prev_page_url} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">← Précédent</Link>}
                     {transfers?.next_page_url && <Link href={transfers.next_page_url} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Suivant →</Link>}
                 </div>

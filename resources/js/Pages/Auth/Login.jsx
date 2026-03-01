@@ -20,8 +20,8 @@ export default function Login() {
                 <div className="w-full max-w-md">
                     <div className="bg-white rounded-2xl shadow-xl p-8">
                         <div className="text-center mb-8">
-                            <h1 className="text-2xl font-bold text-slate-800">Smartcore Gestion</h1>
-                            <p className="text-slate-500 mt-1">Connectez-vous pour continuer</p>
+                            <img src="/images/smartcore-logo.png" alt="Smartcore Express" className="h-14 mx-auto mb-4 w-auto object-contain" />
+                            <p className="text-slate-500">Connectez-vous pour continuer</p>
                         </div>
 
                         <form onSubmit={submit} className="space-y-5">

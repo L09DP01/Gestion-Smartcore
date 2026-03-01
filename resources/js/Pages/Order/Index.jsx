@@ -48,18 +48,18 @@ export default function OrderIndex({ orders }) {
                 onReset={() => window.location.reload()}
             />
 
-            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <table className="w-full">
+            <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden overflow-x-auto">
+                <table className="w-full min-w-[720px]">
                     <thead className="bg-slate-50">
                         <tr>
-                            <th className="text-left p-4 font-semibold text-slate-600">Date</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Client</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Total</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Payé</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Reste</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Statut</th>
-                            <th className="text-left p-4 font-semibold text-slate-600">Images</th>
-                            <th className="p-4 font-semibold text-slate-600">Actions</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Date</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Client</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Total</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Payé</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Reste</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Statut</th>
+                            <th className="text-left p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Images</th>
+                            <th className="p-3 sm:p-4 font-semibold text-slate-600 text-sm whitespace-nowrap">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -68,14 +68,14 @@ export default function OrderIndex({ orders }) {
                             const dateStr = o.created_at ? (typeof o.created_at === 'string' ? o.created_at.slice(0, 10) : o.created_at) : '-';
                             return (
                                 <tr key={o.id} className="border-t border-slate-100 hover:bg-slate-50 transition">
-                                    <td className="p-4 text-slate-500">{dateStr}</td>
-                                    <td className="p-4 font-medium">{o.client_name}</td>
-                                    <td className="p-4">{o.total} $</td>
-                                    <td className="p-4 text-emerald-600">{o.paid || 0} $</td>
-                                    <td className="p-4 font-semibold text-amber-600">{reste} $</td>
-                                    <td className="p-4">{statusBadge(o.status)}</td>
-                                    <td className="p-4">{o.images?.length || 0} img</td>
-                                    <td className="p-4">
+                                    <td className="p-3 sm:p-4 text-slate-500 text-sm">{dateStr}</td>
+                                    <td className="p-3 sm:p-4 font-medium text-sm">{o.client_name}</td>
+                                    <td className="p-3 sm:p-4 text-sm">{o.total} $</td>
+                                    <td className="p-3 sm:p-4 text-emerald-600 text-sm">{o.paid || 0} $</td>
+                                    <td className="p-3 sm:p-4 font-semibold text-amber-600 text-sm">{reste} $</td>
+                                    <td className="p-3 sm:p-4">{statusBadge(o.status)}</td>
+                                    <td className="p-3 sm:p-4 text-sm">{o.images?.length || 0} img</td>
+                                    <td className="p-3 sm:p-4 text-sm">
                                         <button onClick={() => { editForm.setData({ ...o, paid: o.paid }); setEditing(o); }} className="text-blue-600 hover:underline mr-2">Modifier</button>
                                         <Link href={route('orders.destroy', o.id)} method="delete" as="button" className="text-red-600 hover:underline" confirm="Supprimer ?">Supprimer</Link>
                                     </td>
@@ -87,7 +87,7 @@ export default function OrderIndex({ orders }) {
                 {(orders?.data || []).length === 0 && <p className="p-12 text-center text-slate-500">Aucune commande</p>}
             </div>
             {(orders?.prev_page_url || orders?.next_page_url) && (
-                <div className="mt-4 flex gap-2">
+                <div className="mt-4 flex flex-wrap gap-2">
                     {orders?.prev_page_url && <Link href={orders.prev_page_url} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">← Précédent</Link>}
                     {orders?.next_page_url && <Link href={orders.next_page_url} className="px-4 py-2 rounded-lg border border-slate-200 hover:bg-slate-50">Suivant →</Link>}
                 </div>
